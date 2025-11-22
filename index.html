@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Kashu</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=Montserrat:wght@300;500&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --pink: #ff6b6b;
+            --text: #f0f0f0;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            color: var(--text);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            
+            /* NEW: Dynamic "Nebula" Background */
+            background: linear-gradient(-45deg, #050508, #1a1a2e, #251021, #000000);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* --- INTRO --- */
+        .intro-screen {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100vh;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            animation: fadeOutIntro 3s forwards;
+            pointer-events: none;
+        }
+
+        .intro-text {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 3rem;
+            color: var(--gold);
+            animation: appearText 2s ease-in-out;
+        }
+
+        @keyframes appearText {
+            0% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0; transform: scale(1.5); }
+        }
+
+        @keyframes fadeOutIntro {
+            0% { opacity: 1; }
+            80% { opacity: 1; }
+            100% { opacity: 0; visibility: hidden; }
+        }
+
+        /* --- HERO (NEW FRAME) --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding-top: 50px;
+        }
+
+        .img-wrapper {
+            position: relative;
+            width: 280px;
+            height: 280px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+            opacity: 0;
+            animation: fadeUp 1.5s ease forwards 2.5s;
+        }
+
+        /* The Photo */
+        .main-photo {
+            width: 260px;
+            height: 260px;
+            border-radius: 50%;
+            object-fit: cover;
+            z-index: 2;
+            border: 4px solid rgba(255,255,255,0.1);
+        }
+
+        /* The Glowing Halo Ring */
+        .glowing-ring {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            border: 2px dashed var(--gold);
+            box-shadow: 0 0 30px rgba(212, 175, 55, 0.4), 
+                        inset 0 0 30px rgba(233, 30, 99, 0.2);
+            animation: spinSlow 15s linear infinite;
+            z-index: 1;
+        }
+
+        /* A second decorative ring */
+        .glowing-ring::after {
+            content: '';
+            position: absolute;
+            top: -10px; left: -10px; right: -10px; bottom: -10px;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 107, 107, 0.3);
+            animation: pulse 3s ease-in-out infinite alternate;
+        }
+
+        .bday-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            color: var(--pink);
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.4);
+            margin: 0;
+            opacity: 0;
+            animation: slideIn 1.5s ease forwards 3s;
+        }
+
+        /* --- POEM --- */
+        .poem-section {
+            padding: 80px 20px;
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .poem-box {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 40px;
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(5px);
+        }
+
+        .stanza {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            color: #ddd;
+        }
+
+        /* --- CUTE LOGO SECTION --- */
+        .logo-section {
+            text-align: center;
+            padding: 20px 0 60px 0;
+        }
+
+        .cake-icon {
+            width: 80px;
+            height: 80px;
+            fill: var(--pink);
+            filter: drop-shadow(0 0 10px var(--pink));
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo-text {
+            font-family: 'Cinzel Decorative', serif;
+            font-size: 1rem;
+            color: var(--gold);
+            margin-top: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-section {
+            padding: 50px 20px 100px;
+        }
+
+        .gallery-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .card {
+            width: 150px; /* Smaller cards for aesthetic collage feel */
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.1);
+            transition: 0.3s;
+        }
+
+        .card img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Interactive Hover */
+        .card:hover { transform: scale(1.1) rotate(2deg); border-color: var(--pink); z-index: 10; }
+        
+        /* Aesthetic scatter layout */
+        .card:nth-child(even) { margin-top: 30px; }
+
+        /* --- ANIMATIONS --- */
+        @keyframes spinSlow { 100% { transform: rotate(360deg); } }
+        @keyframes pulse { from { transform: scale(1); opacity: 0.5; } to { transform: scale(1.05); opacity: 1; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes slideIn { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+
+        @media (max-width: 600px) {
+            .bday-title { font-size: 3.5rem; }
+            .img-wrapper { width: 220px; height: 220px; }
+            .main-photo { width: 200px; height: 200px; }
+            .card { width: 45%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="intro-screen">
+        <div class="intro-text">Ready??</div>
+    </div>
+
+    <section class="hero">
+        <div class="img-wrapper">
+            <div class="glowing-ring"></div>
+            <img src="her-main.jpg" class="main-photo" alt="Kashu">
+        </div>
+        <h1 class="bday-title">Happy Birthday Kashu</h1>
+    </section>
+
+    <section class="poem-section">
+        <div class="poem-box">
+            <h2 style="color: var(--gold); font-family: 'Cinzel Decorative'; margin-bottom:20px;">The Anchor</h2>
+            <p class="stanza">
+                When the world turned grey and shadows fell,<br>
+                You were the light that broke the spell.<br>
+                A quiet strength, a steady hand,<br>
+                The kindest soul in all the land.
+            </p>
+            <p class="stanza">
+                Not just a friend, but a golden thread,<br>
+                Connecting hope when hope had fled.<br>
+                So here’s to you, and the magic you bring,<br>
+                My favorite person, my everything.
+            </p>
+        </div>
+    </section>
+
+    <div class="logo-section">
+        <svg class="cake-icon" viewBox="0 0 24 24">
+            <path d="M12,2C11.4,2 10.9,2.4 10.9,3C10.9,3.6 11.4,4 12,4C12.6,4 13.1,3.6 13.1,3C13.1,2.4 12.6,2 12,2M18,11V8H6V11C6,11 6,13 9,13C9,13 9,11 12,11C15,11 15,13 15,13C18,13 18,11 18,11M19,13C19,13 19,15 16.5,15C14,15 14,13 14,13C14,13 14,15 12,15C10,15 10,13 10,13C10,13 10,15 7.5,15C5,15 5,13 5,13V20H19V13Z" />
+        </svg>
+        <div class="logo-text">Make a Wish</div>
+    </div>
+
+    <section class="gallery-section">
+        <div class="gallery-grid">
+            <div class="card"><img src="gallery1.jpg" alt="Mem 1"></div>
+            <div class="card"><img src="gallery2.jpg" alt="Mem 2"></div>
+            <div class="card"><img src="gallery3.jpg" alt="Mem 3"></div>
+            <div class="card"><img src="gallery4.jpg" alt="Mem 4"></div>
+        </div>
+    </section>
+
+</body>
+</html>
