@@ -65,7 +65,7 @@
             100% { opacity: 0; visibility: hidden; }
         }
 
-        /* --- HERO (NEW FRAME) --- */
+        /* --- HERO --- */
         .hero {
             min-height: 100vh;
             display: flex;
@@ -152,7 +152,20 @@
             line-height: 1.8;
             margin-bottom: 25px;
             color: #ddd;
+            /* Ensure emojis and text wrap correctly */
+            white-space: pre-line;
+            text-align: left;
+            padding: 0 10px;
         }
+        
+        /* Title in the poem box */
+        .poem-title {
+            font-family: 'Cinzel Decorative', serif;
+            color: var(--gold);
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+        }
+
 
         /* --- CUTE LOGO SECTION --- */
         .logo-section {
@@ -237,22 +250,29 @@
 
     <section class="poem-section">
         <div class="poem-box">
-            <h2 style="color: var(--gold); font-family: 'Cinzel Decorative'; margin-bottom:20px;">The Anchor</h2>
+            <h2 class="poem-title">Thaaree Vaste</h2>
+            
             <p class="stanza">
-                When the world turned grey and shadows fell,<br>
-                You were the light that broke the spell.<br>
-                A quiet strength, a steady hand,<br>
-                The kindest soul in all the land.
+                Janmadin ree ghanee ghanee badhaee meree jaan 😘🥳!<br>
+                Thai bas khush raivo 🤗 ar thaaree pyaaree see muskaan 😘 thaarai cheharai maathai hamesha banee rainee chaijai 😇.
             </p>
+            
             <p class="stanza">
-                Not just a friend, but a golden thread,<br>
-                Connecting hope when hope had fled.<br>
-                So here’s to you, and the magic you bring,<br>
-                My favorite person, my everything.
+                Aa mhaaree praarthana hai main chaavoon kai thai har bagat khush raivo 🫂.<br>
+                Thaanai ghanee yaad karoon 🥹 ar mhain thaanai ghano pyaar karoon 😚🫶🏻.
+            </p>
+            
+            <p class="stanza">
+                Bhagavaan ro shukr hai 😌 kai aapaan nai thaarai soon milavaayo hai 💞.<br>
+                Jee aapaan nai koee pyaaro, bhalo, sundar ar samajhadaar dost konee milyo to aapaan nai thaanai milagyo 🤭😜.
+            </p>
+            
+            <p class="stanza" style="color: var(--pink); font-style: italic;">
+                Jeevan ro har pal koee khaas konee hovai 🤞🏻, phoolaan ree khushaboo hamesha aupaan rai saagai konee hovai 🌹.<br>
+                Milano mhaaree kismat maany likhyodo ho 😇, neentar itenee pyaaree dostee neen hovatee ❤️‍🩹👭.
             </p>
         </div>
     </section>
-
     <div class="logo-section">
         <svg class="cake-icon" viewBox="0 0 24 24">
             <path d="M12,2C11.4,2 10.9,2.4 10.9,3C10.9,3.6 11.4,4 12,4C12.6,4 13.1,3.6 13.1,3C13.1,2.4 12.6,2 12,2M18,11V8H6V11C6,11 6,13 9,13C9,13 9,11 12,11C15,11 15,13 15,13C18,13 18,11 18,11M19,13C19,13 19,15 16.5,15C14,15 14,13 14,13C14,13 14,15 12,15C10,15 10,13 10,13C10,13 10,15 7.5,15C5,15 5,13 5,13V20H19V13Z" />
